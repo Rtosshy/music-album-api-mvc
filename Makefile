@@ -15,6 +15,7 @@ mysql-cli: ## Connect to mysql cli
 
 run: ## Run app
 	export APP_ENV=development
+	go run main.go
 
 docker-build: ## Build image
 	docker build --tag $(IMAGE_TAG) .
