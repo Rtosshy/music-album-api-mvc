@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+// Check server health
 func TestPing(t *testing.T) {
 	endpoint := pkg.GetEndPoint("/health")
 	res, err := http.Get(endpoint)

@@ -8,6 +8,7 @@ import (
 	"go.uber.org/zap"
 )
 
+// Get environment variable, or use default value if not found
 func GetEnvDefault(key, defVal string) string {
 	val, err := os.LookupEnv(key)
 	if !err {
@@ -27,12 +28,14 @@ type ConfigList struct {
 	APICorsAllowOrigins []string
 }
 
+// Check if it's a development environment
 func (c *ConfigList) IsDevelopment() bool {
 	return c.Env == "development"
 }
 
 var Config ConfigList
 
+// Load environment variables and store
 func LoadEnv() error {
 	DBPort, err := strconv.Atoi(GetEnvDefault("MYSQL_PORT", "3306"))
 	if err != nil {

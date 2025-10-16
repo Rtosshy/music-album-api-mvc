@@ -20,10 +20,12 @@ var (
 	errInvalidSQLDatabaseInstance = errors.New("invalid sql db instance")
 )
 
+// Get the structures used in a table
 func GetModels() []interface{} {
 	return []interface{}{&Album{}, &Category{}}
 }
 
+// Get database instance
 func NewDatabaseSQLFactory(instance int) (db *gorm.DB, err error) {
 	switch instance {
 	case InstanceMySQL:
@@ -44,6 +46,7 @@ func NewDatabaseSQLFactory(instance int) (db *gorm.DB, err error) {
 	return db, err
 }
 
+// Expose database instance to external variable DB
 func SetDatabase(instance int) (err error) {
 	db, err := NewDatabaseSQLFactory(instance)
 	if err != nil {

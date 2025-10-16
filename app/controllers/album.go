@@ -46,6 +46,7 @@ func (a *AlbumHandler) UpdateAlbumById(c *gin.Context, ID int) {
 	if err := c.ShouldBindJSON(&requestBody); err != nil {
 		logger.Warn(err.Error())
 		c.JSON(http.StatusBadRequest, api.ErrorResponse{Message: err.Error()})
+		return
 	}
 
 	album, err := models.GetAlbum(ID)

@@ -24,5 +24,5 @@ func (suite *CategoryTestSuite) TestCategory() {
 
 	category2, err := models.GetOrCreateCategory("test")
 	suite.Assert().Equal("test", category2.Name)
-	suite.Assert().Equal(category.ID, category.ID)
+	suite.Assert().Equal(category.ID, category2.ID)
 }

@@ -28,6 +28,7 @@ import (
 )
 
 func main() {
+	// Select Database Instance
 	if err := models.SetDatabase(models.InstanceMySQL); err != nil {
 		logger.Fatal(err.Error())
 	}
@@ -39,6 +40,7 @@ func main() {
 		panic(err)
 	}
 
+	// If dev env, setup swagger
 	if configs.Config.IsDevelopment() {
 		swaggerJson, _ := json.Marshal(swagger)
 		var SwaggerInfo = &swag.Spec{
@@ -52,6 +54,7 @@ func main() {
 	router.GET("/health", controllers.Health)
 
 	router.Use(corsMiddleware(configs.Config.APICorsAllowOrigins))
+	// Use Zap logger
 	router.Use(ginzap.Ginzap(logger.ZapLogger, time.RFC3339, true))
 	router.Use(ginzap.RecoveryWithZap(logger.ZapLogger, true))
 
@@ -98,6 +101,7 @@ func corsMiddleware(allowOrigins []string) gin.HandlerFunc {
 	return cors.New(config)
 }
 
+// Setting timeout function
 func timeoutMiddleware(duration time.Duration) gin.HandlerFunc {
 	return timeout.New(
 		timeout.WithTimeout(duration),

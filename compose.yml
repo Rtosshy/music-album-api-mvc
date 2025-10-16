@@ -16,6 +16,7 @@ services:
     restart: always
     networks:
       - api-network
+    # Health check configuration for the container itself
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://0.0.0.0:8080/health"]
       interval: 3s
@@ -23,7 +24,7 @@ services:
       retries: 5
       start_period: 3s
   mysql:
-    image: mysql:8.0
+    image: mysql:latest
     container_name: music-album-api-mvc-db
     ports:
       - 3306:3306
@@ -44,7 +45,7 @@ services:
     networks:
       - api-network
   mysql-cli:
-    image: mysql:8.0
+    image: mysql:latest
     container_name: music-album-api-mvc-db-cli
     command: mysql -hmysql -uapp -ppassword api_database
 
@@ -54,6 +55,7 @@ services:
     networks:
       - api-network
 
+# Define Virtual Network
 networks:
   api-network:
     driver: bridge

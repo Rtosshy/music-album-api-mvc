@@ -1,2 +1,3 @@
-integration
+# Exclude the following files and directories during build
+integration/
 .gitignore
