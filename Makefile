@@ -5,7 +5,7 @@ generate-code-from-openapi: ## Generate code from openapi
 	oapi-codegen --config=./api/config.yaml ./api/openapi.yaml
 
 external-up: ## Up external containers
-	docker compose up -d mysql swagger-ui
+	docker compose up -d mysql
 
 external-down: ## Down external containers
 	docker compose down
@@ -15,6 +15,7 @@ mysql-cli: ## Connect to mysql cli
 
 run: ## Run app
 	export APP_ENV=development
+	go mod tidy
 	go run main.go
 
 docker-build: ## Build image

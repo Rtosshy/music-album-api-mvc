@@ -24,7 +24,7 @@ services:
       retries: 5
       start_period: 3s
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
     container_name: music-album-api-mvc-db
     ports:
       - 3306:3306
@@ -45,7 +45,7 @@ services:
     networks:
       - api-network
   mysql-cli:
-    image: mysql:latest
+    image: mysql:8.0
     container_name: music-album-api-mvc-db-cli
     command: mysql -hmysql -uapp -ppassword api_database
 
